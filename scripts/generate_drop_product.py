@@ -337,18 +337,71 @@ def render_promo_card(brand: dict, product: dict, out_path: Path) -> None:
     # Bottom spec block
     draw.line([(88, 980), (width - 88, 980)], fill=border_rgb, width=2)
 
-    draw.text((88, 1045), product["name"], fill=accent_rgb, font=sans_lg, anchor="lm")
-    draw.text(
-        (width - 88, 1045),
-        f"${product['price']}",
-        fill=accent_rgb,
-        font=mono_price,
-        anchor="rm",
-    )
+    price_text = f"${product['price']}"
+    price_bbox = draw.textbbox((0, 0), price_text, font=mono_price)
+    price_width = price_bbox[2] - price_bbox[0]
+    min_gap = 32
+    max_title_width = (width - 88) - price_width - min_gap - 88
+
+    # Try single-line title with gentle downscaling before wrapping to 2 lines
+    title_text = product["name"].strip()
+    title_font = sans_lg
+    for size in (40, 36, 33, 30):
+        candidate_font = load_font(size, mono=False)
+        bbox = draw.textbbox((0, 0), title_text, font=candidate_font)
+        if (bbox[2] - bbox[0]) <= max_title_width:
+            title_font = candidate_font
+            title_lines = [title_text]
+            break
+    else:
+        title_font = load_font(32, mono=False)
+        words = title_text.split()
+        title_lines = []
+        current = ""
+        for word in words:
+            trial = f"{current} {word}".strip()
+            bbox = draw.textbbox((0, 0), trial, font=title_font)
+            if (bbox[2] - bbox[0]) <= max_title_width or not current:
+                current = trial
+            else:
+                title_lines.append(current)
+                current = word
+        if current:
+            title_lines.append(current)
+        if len(title_lines) > 2:
+            second = title_lines[1]
+            while len(second) > 3:
+                bbox = draw.textbbox((0, 0), f"{second}...", font=title_font)
+                if (bbox[2] - bbox[0]) <= max_title_width:
+                    break
+                second = second[:-1].rstrip()
+            title_lines = [title_lines[0], f"{second}..."]
+
+    if len(title_lines) == 1:
+        draw.text((88, 1045), title_lines[0], fill=accent_rgb, font=title_font, anchor="lm")
+        draw.text(
+            (width - 88, 1045),
+            price_text,
+            fill=accent_rgb,
+            font=mono_price,
+            anchor="rm",
+        )
+        colors_y = 1118
+    else:
+        draw.text((88, 1024), title_lines[0], fill=accent_rgb, font=title_font, anchor="lm")
+        draw.text((88, 1066), title_lines[1], fill=accent_rgb, font=title_font, anchor="lm")
+        draw.text(
+            (width - 88, 1045),
+            price_text,
+            fill=accent_rgb,
+            font=mono_price,
+            anchor="rm",
+        )
+        colors_y = 1126
 
     # Snippet pill & colors
     colors_str = "  ·  ".join(product["colors"])
-    draw.text((88, 1118), colors_str.upper(), fill=muted_rgb, font=mono_sm, anchor="lm")
+    draw.text((88, colors_y), colors_str.upper(), fill=muted_rgb, font=mono_sm, anchor="lm")
 
     # Footer CTA
     draw.line([(88, 1185), (width - 88, 1185)], fill=border_rgb, width=1)
