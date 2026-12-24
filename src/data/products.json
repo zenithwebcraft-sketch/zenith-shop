@@ -7,8 +7,18 @@
     "price": 34,
     "description": "280 GSM combed organic cotton with a relaxed boxy silhouette. Screen-printed in matte bone ink for late-night deploys and uninterrupted flow states.",
     "designCodeSnippet": "while True:\n    ship()",
-    "colors": ["Obsidian Black", "Washed Charcoal", "Bone"],
-    "sizes": ["S", "M", "L", "XL", "2XL"],
+    "colors": [
+      "Obsidian Black",
+      "Washed Charcoal",
+      "Bone"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
     "imageUrl": "",
     "printProviderId": "pf_template_tee_280gsm_001"
   },
@@ -20,8 +30,13 @@
     "price": 28,
     "description": "Low-profile 6-panel unstructured cotton twill cap with tonal bone embroidery and antique brass buckle closure.",
     "designCodeSnippet": "404: Sleep Not Found",
-    "colors": ["Carbon Black", "Deep Slate"],
-    "sizes": ["OSFA"],
+    "colors": [
+      "Carbon Black",
+      "Deep Slate"
+    ],
+    "sizes": [
+      "OSFA"
+    ],
     "imageUrl": "",
     "printProviderId": "pf_template_cap_twill_002"
   },
@@ -33,8 +48,17 @@
     "price": 32,
     "description": "240 GSM ring-spun cotton crewneck engineered for backend architects. Subtle chest-aligned monospace query with zero distractions.",
     "designCodeSnippet": "SELECT * FROM coffee;",
-    "colors": ["Matte Black", "Ash Charcoal"],
-    "sizes": ["S", "M", "L", "XL", "2XL"],
+    "colors": [
+      "Matte Black",
+      "Ash Charcoal"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
     "imageUrl": "",
     "printProviderId": "pf_template_tee_240gsm_003"
   },
@@ -46,9 +70,40 @@
     "price": 58,
     "description": "420 GSM heavyweight French terry pullover. Double-lined hood, dropped shoulders, and minimalist typographic coordinates.",
     "designCodeSnippet": "01 / SERENITY",
-    "colors": ["Void Black", "Graphite"],
-    "sizes": ["S", "M", "L", "XL", "2XL"],
+    "colors": [
+      "Void Black",
+      "Graphite"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
     "imageUrl": "",
     "printProviderId": "pf_template_hoodie_420gsm_004"
+  },
+  {
+    "id": "zs-tee-005",
+    "slug": "git-checkout-b-fix-minimalist-tee",
+    "name": "\"git checkout -b fix\" Minimalist Tee",
+    "category": "tees",
+    "price": 34,
+    "description": "Crafted from 6.5oz heavy combed cotton with a relaxed structured fit, designed for deep focus sessions.",
+    "designCodeSnippet": "git checkout -b fix",
+    "colors": [
+      "Obsidian Black",
+      "Washed Charcoal"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "imageUrl": "",
+    "printProviderId": "pf_pending_tees"
   }
 ]
