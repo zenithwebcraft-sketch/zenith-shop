@@ -1,0 +1,60 @@
+name: Weekly POD Product Drop
+
+on:
+  schedule:
+    # Every Friday at 14:00 UTC
+    - cron: '0 14 * * 5'
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-drop-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements.txt'
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r scripts/requirements.txt
+
+      - name: Generate new drop product & promo card
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PRINTIFY_API_TOKEN: ${{ secrets.PRINTIFY_API_TOKEN }}
+          PRINTIFY_SHOP_ID: ${{ secrets.PRINTIFY_SHOP_ID }}
+        run: python scripts/generate_drop_product.py
+
+      - name: Send drop promo to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/send_drop_to_telegram.py
+
+      - name: Commit and push updated catalog to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/products.json
+          if git diff --cached --quiet; then
+            echo "No changes to src/data/products.json"
+            exit 0
+          fi
+          git commit -m "chore(drop): add weekly automated POD product"
+          git pull --rebase origin main
+          git push origin main
