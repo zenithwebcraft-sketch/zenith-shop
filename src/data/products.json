@@ -105,5 +105,27 @@
     ],
     "imageUrl": "",
     "printProviderId": "pf_pending_tees"
+  },
+  {
+    "id": "zs-hoodie-006",
+    "slug": "rm-rf-minimalist-hoodie",
+    "name": "\"rm -rf /\" Minimalist Hoodie",
+    "category": "hoodies",
+    "price": 62,
+    "description": "An ultra-soft heavyweight hoodie designed for high-stakes deploys and late-night debugging sessions.",
+    "designCodeSnippet": "rm -rf /\n# trust issues",
+    "colors": [
+      "Obsidian Black",
+      "Matrix Charcoal"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "imageUrl": "",
+    "printProviderId": "pf_pending_hoodies"
   }
 ]
